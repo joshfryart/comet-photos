@@ -13,7 +13,7 @@ function viewer(host,set,o={}){
   stop();const v=el(`<section aria-label="Picture viewer"><div class="view"><canvas></canvas><svg aria-hidden="true"></svg><div class="wait" role="status">Loading pictures…</div></div>
   <div class="under"><span class="n"></span><span class="when"></span></div><input type="range" class="at" min="0" step="1" aria-label="Which picture">
   <div class="row"><button class="prev" aria-label="Previous picture">◀</button><button class="play">Play</button><button class="next" aria-label="Next picture">▶</button><button class="mk" aria-pressed="false">Mark</button><button class="wh" aria-pressed="false">Whole picture</button><button class="sk" aria-pressed="false">Real sky</button></div>
-  <label class="r"><span>Contrast</span><input type="range" class="gain" min="1" max="10" step=".5"></label><p class="note wn" hidden>Faint comets may not show in the whole picture. It is squeezed harder than the close-up.</p><p class="say note" role="status"></p></section>`);
+  <label class="r"><span>Contrast</span><input type="range" class="gain" min="1" max="10" step=".5"></label><p class="note wn" hidden>Faint comets may not show in the whole picture. Try the close-up too.</p><p class="say note" role="status"></p></section>`);
   host.replaceChildren(v);const c=$('canvas',v),g=c.getContext('2d'),S=$('svg',v),W=$('.wait',v),say=$('.say',v),N=set.t.length;
   let i=Math.min(o.start??0,N-1),timer=0,whole=!set.close||!!o.whole,real=!!o.real,mark=o.mark??!!set.marks,tap=null,dead=false,full=null,cache=new Map(),job=0;
   const at=$('.at',v),gain=$('.gain',v);at.max=N-1;gain.value=o.gain??4;$('.mk',v).hidden=!set.marks;$('.wh',v).hidden=!set.close;
