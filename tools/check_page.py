@@ -20,10 +20,10 @@ with sync_playwright() as p:
         for i in range(1,len(L)+1):
             g.goto(U+f'?{i}#learn/{i}'); ready(); look(f'learn{i}')
         if os.path.exists(R+'/known/index.json'):
-            K=json.load(open(R+'/known/index.json'))['rows']; g.goto(U+'?k#known'); g.wait_for_selector('.list a'); g.wait_for_timeout(400); look('known')
+            K=json.load(open(R+'/known/index.json'))['rows']; [r.__setitem__(4,'bright') for r in K if r[4]=='easy' and r[5]>=140 and r[3]>=12]; g.goto(U+'?k#known'); g.wait_for_selector('.list a'); g.wait_for_timeout(400); look('known')
             for f in g.eval_on_selector_all('.f option','e=>e.map(x=>x.value)'):
                 g.select_option('.f',f); want=len(K) if f=='all' else sum(r[4]==f for r in K); t=g.inner_text('.c'); t.startswith(f'{want} match') or bad.append(f'filter {f}: {t}')
-            c0=next(r for r in K if r[4]=='easy' and r[3]>=10); g.goto(U+'?c#c/'+c0[0]); ready(); look('comet'); g.wait_for_function("!document.querySelector('.pair').hidden",timeout=15000)
+            c0=next(r for r in K if r[4] in('bright','easy') and r[3]>=10); g.goto(U+'?c#c/'+c0[0]); ready(); look('comet'); g.wait_for_function("!document.querySelector('.pair').hidden",timeout=15000)
             t0=g.inner_text('.n'); g.click('.next'); g.wait_for_timeout(300); g.inner_text('.n')!=t0 or bad.append('Next did nothing')
             g.click('.wh'); ready(); look('comet-whole'); g.click('.sk'); ready(); look('comet-sky'); g.click('.sk'); g.click('.wh'); ready()
             # try it: a tap on the true place must say found, one far away must not
