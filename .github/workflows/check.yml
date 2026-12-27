@@ -18,7 +18,7 @@ jobs:
           mkdir -p out/daily
           if git ls-remote --exit-code origin refs/heads/clips; then git clone --quiet --depth 1 --branch clips "https://github.com/$GITHUB_REPOSITORY" out/known; rm -rf out/known/.git; fi
           cp -r site/. out/ && cp state/index.json state/days/* out/daily/
-          pip install --quiet playwright==1.49.1
+          pip install --quiet playwright
           python tools/check_page.py out shots
       - uses: actions/upload-artifact@v4
         if: always()
