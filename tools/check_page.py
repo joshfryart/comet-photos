@@ -15,7 +15,7 @@ with sync_playwright() as p:
             o=g.evaluate("document.documentElement.scrollWidth-innerWidth"); small=g.evaluate("[...document.querySelectorAll('main button,main select,nav a')].filter(e=>e.offsetParent&&(e.offsetHeight<44||e.offsetWidth<36)).map(e=>e.textContent)")
             if o>0: bad.append(f'{tag} {n} wider than the screen by {o}')
             if small: bad.append(f'{tag} {n} small buttons {small}')
-            g.screenshot(path=f'{O}/{tag}-{n}.png',full_page=w<390 or w>500)
+            g.screenshot(path=f'{O}/{tag}-{n}.jpg',type='jpeg',quality=70,full_page=w<390 or w>500)
         L=json.load(open(R+'/lesson.json')) if os.path.exists(R+'/lesson.json') else []
         for i in range(1,len(L)+1):
             g.goto(U+f'?{i}#learn/{i}'); ready(); look(f'learn{i}')
@@ -35,4 +35,4 @@ with sync_playwright() as p:
             look('comet-tap')
         g.goto(U+'?f#fresh'); ready(); look('fresh'); t0=g.inner_text('.n'); g.click('.play'); g.wait_for_timeout(1500); g.click('.play'); g.inner_text('.n')!=t0 or bad.append('Play did nothing'); g.click('.sk'); ready(); look('fresh-sky'); c.close()
     b.close()
-say('PROBLEMS' if bad else 'NO PROBLEMS',*sorted(set(bad)),sep='\n'); sys.exit(bool(bad))
+say('\n'.join(['PROBLEMS' if bad else 'NO PROBLEMS']+sorted(set(bad)))); sys.exit(bool(bad))

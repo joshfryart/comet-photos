@@ -1,8 +1,8 @@
 name: Check the page
-# Started by hand: builds the page as it is now and presses everything once in Chrome at phone width. Publishes nothing.
+# Started by hand: builds the page as it is now and presses everything once in Chrome at phone width. The page itself is not changed; the pictures go to the branch named check.
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   look:
     runs-on: ubuntu-latest
@@ -20,9 +20,9 @@ jobs:
           cp -r site/. out/ && cp state/index.json state/days/* out/daily/
           pip install --quiet playwright
           python tools/check_page.py out shots
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures on their own branch
         if: always()
-        with:
-          name: shots
-          path: shots
-          retention-days: 3
+        run: |
+          cd shots && git init -q -b check && git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Page check pictures'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" check
