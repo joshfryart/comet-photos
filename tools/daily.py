@@ -14,8 +14,8 @@ for d in('jpg','days'): os.makedirs(f'{ST}/{d}',exist_ok=True)
 now=datetime.now(timezone.utc).replace(tzinfo=None); t0=time.time(); errs=[]
 def get(u):
     err=None
-    for i in range(3):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'comet-photos test page (GitHub Actions)'}),timeout=60).read()
+    for i in range(2):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'comet-photos test page (GitHub Actions)'}),timeout=25).read()
         except Exception as e: err=e; time.sleep(4*(i+1))
     raise err
 def names(d):
@@ -25,7 +25,7 @@ def names(d):
         return None
 def fetch(n):
     p=f'{ST}/jpg/{n}.jpg'
-    if not os.path.exists(p):
+    if not os.path.exists(p) and len(errs)<6: # NASA not answering: stop asking, the next run tries again
         try: b=get(f'{HOST}{n[:4]}/c2/{n[:8]}/{n}_c2_1024.jpg'); open(p+'.t','wb').write(b); os.replace(p+'.t',p)
         except Exception as e: errs.append(f'{n} {e!r}'[:80])
 Y,X=np.mgrid[:1024,:1024]; rad=np.hypot(X-511.5,Y-511.5); FIELD=(rad>200)&(rad<560); STAMP=(Y>978)&(X<360)
