@@ -1,0 +1,150 @@
+[
+{
+"title": "Start with the easiest",
+"text": [
+"A comet near the Sun is a dot that moves, sometimes with a tail. Press Play and follow the ring. Then press Mark to hide it.",
+"The flat line through the bright head is the camera overflowing, not part of the comet."
+],
+"id": "cmt1837",
+"o": {
+"play": true,
+"gain": 2
+}
+},
+{
+"title": "Most look like a small dot",
+"text": [
+"Look for one dot that shows up again and again, each time a step further along a smooth path."
+],
+"id": "cmt1070",
+"o": {
+"play": true
+}
+},
+{
+"title": "Look-alike 1: a star",
+"text": [
+"The ring here follows a star, not a comet. Stars all drift to the right together, about 12 pixels an hour, because the spacecraft moves around the Sun.",
+"A dot that keeps step with its neighbours is a star. A comet cuts across them."
+],
+"id": "cmt0653",
+"marks": [
+[
+112.6,
+808.0
+],
+[
+117.6,
+808.0
+],
+[
+120.1,
+808.0
+],
+[
+122.6,
+808.0
+],
+[
+125.2,
+808.0
+],
+[
+127.7,
+808.0
+],
+[
+130.2,
+808.0
+],
+[
+132.7,
+808.0
+],
+[
+135.2,
+808.0
+],
+[
+137.7,
+808.0
+],
+[
+140.2,
+808.0
+],
+[
+142.8,
+808.0
+],
+[
+145.3,
+808.0
+],
+[
+147.8,
+808.0
+],
+[
+150.3,
+808.0
+]
+],
+"said": "The ring follows a star.",
+"o": {
+"play": true
+}
+},
+{
+"title": "Look-alike 2: a camera hit",
+"text": [
+"Picture 4 has a bright spot in the ring. Step back and forward: it is gone. A fast particle from space hit the camera.",
+"One picture is never enough. A comet has to come back in the next one."
+],
+"id": "cmt0041",
+"marks": [
+null,
+null,
+null,
+[
+152,
+808
+],
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"said": "The ring shows only in the one picture with the hit.",
+"o": {
+"start": 3
+}
+},
+{
+"title": "Faint ones need a trick",
+"text": [
+"Most of these pictures show little at the ring. Below, all of them are added along the comet's path. The comet comes out in the middle, and empty sky beside it stays empty."
+],
+"id": "cmt1111",
+"added": true,
+"o": {
+"play": false
+}
+},
+{
+"title": "Now you try",
+"text": [
+"There is one easy comet here, with no ring. Play it, stop, then tap where you think the comet is."
+],
+"quiz": true
+}
+]
