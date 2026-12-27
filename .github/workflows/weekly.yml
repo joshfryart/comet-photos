@@ -1,0 +1,44 @@
+name: Weekly comet updates
+# Every Monday: read NASA JPL's comet list and spacecraft paths, and count the sightings other comet hunters sent to Sungrazer. A plain script, no AI in it.
+# It writes site/updates/updates.json. The photo job puts that on the web at its next run.
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['weekly/**', '.github/workflows/weekly.yml']
+permissions:
+  contents: write
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+jobs:
+  updates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read the three sources
+        id: read
+        continue-on-error: true
+        run: node weekly/update.js site/updates/updates.json
+      - name: Keep the answer
+        run: |
+          test -s site/updates/updates.json
+          node -e "const u = JSON.parse(require('fs').readFileSync('site/updates/updates.json')); if (u.v !== 1 || !u.comets || !u.paths) process.exit(1)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/updates/updates.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m 'Weekly comet updates'
+          ok=''; for i in 1 2 3; do git pull --quiet --rebase origin main && git push --quiet origin HEAD:main && ok=1 && break; git rebase --abort || true; sleep 5; done
+          test -n "$ok"
+      - name: Say so if a source could not be read
+        if: steps.read.outcome == 'failure'
+        run: exit 1
