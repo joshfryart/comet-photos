@@ -8,7 +8,7 @@ import numpy as np
 from datetime import datetime,timedelta,timezone
 from concurrent.futures import ThreadPoolExecutor as TT
 from PIL import Image
-START='20261226'; DAYS=14; HOST='https://soho.nascom.nasa.gov/data/REPROCESSING/Completed/'
+START='20261226'; DAYS=15; HOST='https://soho.nascom.nasa.gov/data/REPROCESSING/Completed/'
 ST,LOG=sys.argv[1:3]; A,B=12.,24.
 for d in('jpg','days'): os.makedirs(f'{ST}/{d}',exist_ok=True)
 now=datetime.now(timezone.utc).replace(tzinfo=None); t0=time.time(); errs=[]
